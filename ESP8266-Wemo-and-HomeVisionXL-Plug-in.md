@@ -28,6 +28,7 @@ Device names are how you address the devices from within HomeVisionXL. They do N
 1. You can edit a device via the "Edit" button after highlighting the device entry, or double-clicking the entry.
 1. You can delete a device with the delete button after highlighting a device entry.
 1. You can sort the list by clicking either the "Device Name" or "IP Addr" header. Clicking again will reverse the sort order.
+**Note**: While the plug-in allows you to set the port, the devices in this project use port 80.
 
 ### Device Discovery
 Device Discovery can be used to find all your Wemo emulated devices on your network without have to know what their IP address are.
