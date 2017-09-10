@@ -35,7 +35,7 @@ Notes on Discovery:
 * Since there can be only one device with a given name and IP address, a device found during discovery will replace any existing devices in the device list with the same IP address or name.
 
 ### Committing your changes
-Changes made in the Configuration screen, including discovered devices, and not saved until yuo click "Done".
+Changes made in the Configuration screen, including discovered devices, are not saved until you click "Done".
 
 ### Command Triggers
 Commands can be sent to a device via a serial command or via the NetIO plug-in.
