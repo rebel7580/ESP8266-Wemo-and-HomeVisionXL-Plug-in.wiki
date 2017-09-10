@@ -26,7 +26,7 @@ Device names are how you address the devices from within HomeVisionXL. They do N
 1. You can add a new device via the "New" button.
 1. You can edit a device via the "Edit" button after highlighting the device entry, or double-clicking the entry.
 1. You can delete a device with the delete button after highlighting a device entry.
- 
+1. You can sort the list by clicking either the "Device Name" or "IP Addr" header. Clicking again will reverse the sort order.
 
 ### Discovery
 Discovery is enabled via the "Allow Discovery" check box. Actual discovery is started by clicking the "Discover" button. It will take several seconds to find devices and populate the Device List. Once started, the discovery process will automatically refresh based on the "max-age" interval of the last device found. Assuming this would be a Wemo emulated device, that interval is 24 hours. You can disable refresh operation by unchecking the "Allow Discovery" box once the initial discovery is finished.
@@ -37,26 +37,27 @@ Notes on Discovery:
 ### Committing your changes
 Changes made in the Configuration screen, including discovered devices, and not saved until yuo click "Done".
 
-These device names are how you address the devices from within HomeVisionXL. They do NOT need to be the same as the device names in the ESP8266 software.
+### Command Triggers
+Commands can be sent to a device via a serial command or via the NetIO plug-in.
+The keyword strings for NetIO and serial are set to convenient defaults but can be changed if desired.
 
-
-The http command is like this:
+Using the defaults, a HomeVision serial command would be:
 <pre>
-      http://192.168.xxx.yyy/switch?st=off
+     wemo: [device] [0|off | 1|on | 2|toggle];
 </pre>
-Possible values for xx in "st=xx" are  0|off|1|on|2|toggle
+The NetIO plug-in format would be:
+<pre>
+     sends: netioaction wemo [device]  [0|off | 1|on | 2|toggle]
+</pre>  
+### HTTP commands to Devices
+The hTTP command is like this:
+<pre>
+      http://192.168.xxx.yyy/switch?st=xx
+</pre>
+Possible values for xx in "st=xx" are  0|off | 1|on | 2|toggle
 
 Response is "{device name} is {On|Off}"
-I haven't done anything w.r.t the response. Maybe it would set a flag to show state?
+I haven't done anything w.r.t the response. Maybe it could set a flag to show state?
 
-A HomeVision serial command to turn it on would be:
-<pre>
-     wemo: [device]  [0|off|1|on|2|toggle];
-</pre>
-Can also control it via the NetIO plug-in:
-<pre>
-     sends: netioaction wemo [device ]  [0|off|1|on|2|toggle]
-</pre>  
-The http commands in the plug-in can be modified to do commands supported by other ESP8266 emulations.
-
-See also this Project's [Wiki page](https://github.com/rebel7580/ESP8266-Wemo-and-HomeVisionXL-Plug-in/wiki/ESP8266-Wemo-and-HomeVisionXL-Plug-in) for more details.
+The HTTP commands in the plug-in can be modified to do commands supported by other ESP8266 emulations.
+Although the plug-in itself will need to be changed, the changes should be fairly easy of they follow the basic structure above.
