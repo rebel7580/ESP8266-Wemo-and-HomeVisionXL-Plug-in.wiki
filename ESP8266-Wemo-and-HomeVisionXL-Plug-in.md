@@ -1,8 +1,6 @@
 # Welcome to the 
 # ESP8266-Wemo-and-HomeVisionXL-Plug-in
-$ wiki!
-
-# ESP8266-Wemo-and-HomeVisionXL-Plug-in
+# wiki!
 
 Code to control ESP8266 Wemo emulating devices via HomeVision. Also natively supported by Alexa.
 
@@ -20,6 +18,7 @@ Set up your ESP8266 for downloading and download the modified code to it.
 
 You should be able to discover the device with Alexa. It will appear as a "WeMo Switch".
 
+## HomeVisionXl Wemo.hap Plug-in
 HomeVision control of the devices is achieved via the [wemo.hap](https://github.com/rebel7580/ESP8266-Wemo-and-HomeVisionXL-Plug-in/blob/master/wemo.hap) HomeVisionXL plug-in.  The plug-in goes with the ESP8266 code I have running on my "Wemo" emulator. So the two work together.  The plug-in's configuration screen allows you to enter multiple device names and their corresponding IP addresses.
 You should set up static IPs for these devices since the plug-in does not search for them. These device names are how you address the devices from within HomeVisionXL. They do NOT need to be the same as the device names in the ESP8266 software.
 (A future feature may be to search for devices, retrieve both IP and device names and then populate the plug-in's device list with the results.)
