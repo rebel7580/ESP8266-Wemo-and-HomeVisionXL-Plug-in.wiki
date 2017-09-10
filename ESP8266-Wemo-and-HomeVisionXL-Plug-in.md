@@ -12,7 +12,7 @@ Edit the [ESP8266-Wemo-and-HomeVisionXL-Plug-in.ino](https://github.com/rebel758
 Right now, the code turns on/off the built-in LED and GPIO02, to which the LED is connected in the ESP8266-01s.
 You may need to change this for your particular hardware.
 Set up your ESP8266 for downloading and download the modified code to it.
-
+## Alexa Control
 You should be able to discover the device with Alexa. It will appear as a "WeMo Switch".
 
 ## HomeVisionXL Wemo.hap Plug-in
