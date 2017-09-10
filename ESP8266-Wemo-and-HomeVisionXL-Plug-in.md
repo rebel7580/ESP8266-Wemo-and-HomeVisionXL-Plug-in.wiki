@@ -32,7 +32,7 @@ Device names are how you address the devices from within HomeVisionXL. They do N
 Discovery is enabled via the "Allow Discovery" check box. Actual discovery is started by clicking the "Discover" button. It will take several seconds to find devices and populate the Device List. Once started, the discovery process will automatically refresh based on the "max-age" interval of the last device found. Assuming this would be a Wemo emulated device, that interval is 24 hours. You can disable refresh operation by unchecking the "Allow Discovery" box once the initial discovery is finished.
 
 Notes on Discovery:
-* If you made manual additions or changes to the device list, exit the Configuration screen by clicking "Done", then reenter Configuration to run Discovery. Otherwise, your manual changes will be lost.
+* If you made manual additions or changes to the device list, save them by exiting the Configuration screen, then reenter Configuration to run Discovery. Otherwise, your manual changes will be lost.
 Although it is hard to imagine why you would do both manual and Discovery methods, you can do that.
 * Since there can be only one device with a given name and IP address, a device found during discovery will replace any existing device(s) in the device list with the same IP address or name.
 
