@@ -39,7 +39,7 @@ Changes made in the Configuration screen, including discovered devices, are not 
 
 ### Command Triggers
 Commands can be sent to a device via a serial command or via the NetIO plug-in.
-The keyword strings for NetIO and serial are set to convenient defaults but can be changed if desired.
+The keyword strings for NetIO and serial are set to convenient defaults but can be changed in the Configuration screen if desired.
 
 Using the defaults, a HomeVision serial command would be:
 <pre>
