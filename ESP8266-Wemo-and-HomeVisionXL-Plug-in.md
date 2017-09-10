@@ -1,8 +1,5 @@
-# Welcome to the 
-# ESP8266-Wemo-and-HomeVisionXL-Plug-in
-# wiki!
-
-Code to control ESP8266 Wemo emulating devices via HomeVision. Also natively supported by Alexa.
+# Overview
+This project provides code to control ESP8266 Wemo emulating devices via HomeVision. The ESP8266 device is also natively supported by Alexa (i.e., no extra Alexa skill is required to control it.)
 
 <b>You must have a HomeVision Controller running HomeVisionXL software with the NetIO plug-in and an RCS TX-15B thermostat for this to work.</b>
 
@@ -18,10 +15,30 @@ Set up your ESP8266 for downloading and download the modified code to it.
 
 You should be able to discover the device with Alexa. It will appear as a "WeMo Switch".
 
-## HomeVisionXl Wemo.hap Plug-in
-HomeVision control of the devices is achieved via the [wemo.hap](https://github.com/rebel7580/ESP8266-Wemo-and-HomeVisionXL-Plug-in/blob/master/wemo.hap) HomeVisionXL plug-in.  The plug-in goes with the ESP8266 code I have running on my "Wemo" emulator. So the two work together.  The plug-in's configuration screen allows you to enter multiple device names and their corresponding IP addresses.
-You should set up static IPs for these devices since the plug-in does not search for them. These device names are how you address the devices from within HomeVisionXL. They do NOT need to be the same as the device names in the ESP8266 software.
-(A future feature may be to search for devices, retrieve both IP and device names and then populate the plug-in's device list with the results.)
+## HomeVisionXL Wemo.hap Plug-in
+HomeVision control of the devices is achieved via the [wemo.hap](https://github.com/rebel7580/ESP8266-Wemo-and-HomeVisionXL-Plug-in/blob/master/wemo.hap) HomeVisionXL plug-in.  The plug-in goes with the ESP8266 code "Wemo" emulator. So the two work together.
+### Plug-in Configuration
+The plug-in's configuration screen (Plugins->Wemo) allows you to manually enter multiple device names and their corresponding IP addresses and ports or use discovery to find them on your network. You can use a combination of manual and discovery.
+### Device list
+The device list contains the devices you can control.
+Each device needs a name, IP address and port.
+Device names are how you address the devices from within HomeVisionXL. They do NOT need to be the same as the device names in the ESP8266 software, however, it is probably unwise for them to differ. If using discovery, the device name in the device is retrieved and displayed in the list, in which case they will be the same.
+1. You can add a new device via the "New" button.
+1. You can edit a device via the "Edit" button after highlighting the device entry, or double-clicking the entry.
+1. You can delete a device with the delete button after highlighting a device entry.
+ 
+
+### Discovery
+Discovery is enabled via the "Allow Discovery" check box. Actual discovery is started by clicking the "Discover" button. It will take several seconds to find devices and populate the Device List. Once started, the discovery process will automatically refresh based on the "max-age" interval of the last device found. Assuming this would be a Wemo emulated device, that interval is 24 hours. You can disable refresh operation by unchecking the "Allow Discovery" box once the initial discovery is finished.
+
+Notes on Discovery:
+* Since there can be only one device with a given name and IP address, a device found during discovery will replace any existing devices in the device list with the same IP address or name.
+
+### Committing your changes
+Changes made in the Configuration screen, including discovered devices, and not saved until yuo click "Done".
+
+These device names are how you address the devices from within HomeVisionXL. They do NOT need to be the same as the device names in the ESP8266 software.
+
 
 The http command is like this:
 <pre>
