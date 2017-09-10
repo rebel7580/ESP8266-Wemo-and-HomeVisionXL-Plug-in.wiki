@@ -47,14 +47,14 @@ Using the defaults, a HomeVision serial command would be:
 </pre>
 The NetIO plug-in format would be:
 <pre>
-     sends: netioaction wemo [device]  [0|off | 1|on | 2|toggle]
+     sends: netioaction wemo [device] [0|off | 1|on | 2|toggle]
 </pre>  
 ### HTTP commands to Devices
-The hTTP command is like this:
+The HTTP command is like this:
 <pre>
       http://192.168.xxx.yyy/switch?st=xx
 </pre>
-Possible values for xx in "st=xx" are  0|off | 1|on | 2|toggle
+Possible values for xx in "st=xx" are 0|off | 1|on | 2|toggle
 
 Response is "{device name} is {On|Off}"
 I haven't done anything w.r.t the response. Maybe it could set a flag to show state?
