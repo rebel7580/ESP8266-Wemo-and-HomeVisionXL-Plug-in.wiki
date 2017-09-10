@@ -28,7 +28,8 @@ Device names are how you address the devices from within HomeVisionXL. They do N
 1. You can delete a device with the delete button after highlighting a device entry.
 1. You can sort the list by clicking either the "Device Name" or "IP Addr" header. Clicking again will reverse the sort order.
 
-### Discovery
+### Device Discovery
+Device Discovery can be used to find all your Wemo emulated devices on your network without have to know what their IP address are.
 Discovery is enabled via the "Allow Discovery" check box. Actual discovery is started by clicking the "Discover" button. It will take several seconds to find devices and populate the Device List. Once started, the discovery process will automatically refresh based on the "max-age" interval of the last device found. Assuming this would be a Wemo emulated device, that interval is 24 hours. You can disable refresh operation by unchecking the "Allow Discovery" box once the initial discovery is finished.
 
 Notes on Discovery:
