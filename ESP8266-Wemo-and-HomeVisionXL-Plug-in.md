@@ -10,11 +10,12 @@ The HomeVisionXL plug-in is based in part on the work of Schelte Bron.
 <b> This is a work-in-progress and is subject to change.</b>
 
 In this project you will be able to control an ESP8266 device as a Belkin Wemo.
-Edit the [ESP8266-Wemo-and-HomeVisionXL-Plug-in.ino](https://github.com/rebel7580/ESP8266-Wemo-and-HomeVisionXL-Plug-in/blob/master/ESP8266_Wemo_and_HomeVisionXL.ino) code to include your WiFi SSID and passcode and a unique device name. This name will be used with Alexa.
-Right now, the code turns on/off the built-in LED and GPIO02, to which the LED is connected in the ESP8266-01s.
-You may need to change this for your particular hardware.
+Edit the [ESP8266-Wemo-Sonoff-and-HomeVisionXL-Plug-in.ino](https://github.com/rebel7580/ESP8266-Wemo-and-HomeVisionXL-Plug-in/blob/master/ESP8266_Wemo_Sonoff_and_HomeVisionXL/ESP8266_Wemo_Sonoff_and_HomeVisionXL.ino) code to include your WiFi SSID and passcode and a unique device name. This name will be used with Alexa.
+
+You may also need to change relay and port pins for your particular hardware.
+
 Set up your ESP8266 for downloading and download the modified code to it.
-If you aren't sure how to program the ESP8255 devices, see Nassir Malik's excellent tutorials.
+If you aren't sure how to program the ESP8266 devices, see Nassir Malik's excellent tutorials.
 ## Alexa Control
 You should be able to discover the device with Alexa. It will appear as a "WeMo Switch".
 
@@ -60,11 +61,11 @@ The NetIO plug-in format would be:
 ### HTTP commands to Devices
 The HTTP command is like this:
 <pre>
-      http://192.168.xxx.yyy/switch?st=xx
+      http://192.168.xxx.yyy/cm?cmnd=xx
 </pre>
-Possible values for xx in "st=xx" are 0|off | 1|on | 2|toggle
+Possible values for xx are "power off" | "power on" | "power toggle" | "power"
 
-Response is "{device name} is {On|Off}"
+Response is "{device name} {On|Off}"
 I haven't done anything w.r.t the response. Maybe it could set a flag to show state?
 
 The HTTP commands in the plug-in can be modified to do commands supported by other ESP8266 emulations.
