@@ -63,7 +63,7 @@ The HTTP command is like this:
 <pre>
       http://192.168.xxx.yyy/cm?cmnd=xx
 </pre>
-Possible values for xx are "power off" | "power on" | "power toggle" | "power"
+Possible values for xx (case insensitive) are "power off" | "power on" | "power toggle" | "power"
 
 Response is "{device name} {On|Off}"
 I haven't done anything w.r.t the response. Maybe it could set a flag to show state?
