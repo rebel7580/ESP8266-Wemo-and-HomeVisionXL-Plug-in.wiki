@@ -19,6 +19,16 @@ If you aren't sure how to program the ESP8266 devices, see Nassir Malik's excell
 ## Alexa Control
 You should be able to discover the device with Alexa. It will appear as a "WeMo Switch".
 
+## HTTP commands
+Commands can be sent directly to the devices via HTTP GETs.
+The HTTP command is like this:
+<pre>
+      http://192.168.xxx.yyy/cm?cmnd=xx
+</pre>
+Possible values for xx (case insensitive) are "power off" | "power on" | "power toggle" | "power"
+
+Response is "{device name} {On|Off}"
+
 ## HomeVisionXL Wemo.hap Plug-in
 HomeVision control of the devices is achieved via the [wemo.hap](https://github.com/rebel7580/ESP8266-Wemo-and-HomeVisionXL-Plug-in/blob/master/wemo.hap) HomeVisionXL plug-in.  The plug-in goes with the ESP8266 code "Wemo" emulator. So the two work together.
 ### Plug-in Configuration
@@ -59,14 +69,8 @@ The NetIO plug-in format would be:
      sends: netioaction wemo [device] [0|off | 1|on | 2|toggle]
 </pre>  
 ### HTTP commands to Devices
-The HTTP command is like this:
-<pre>
-      http://192.168.xxx.yyy/cm?cmnd=xx
-</pre>
-Possible values for xx (case insensitive) are "power off" | "power on" | "power toggle" | "power"
-
-Response is "{device name} {On|Off}"
-I haven't done anything w.r.t the response. Maybe it could set a flag to show state?
+The plug-n sends HTTP GET requests to the appropriate device. 
+It doesn't do anything w.r.t the returned response. Maybe it could set a flag to show state?
 
 The HTTP commands in the plug-in can be modified to do commands supported by other ESP8266 emulations.
 Although the plug-in itself will need to be changed, the changes should be fairly easy of they follow the basic structure above.
