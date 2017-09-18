@@ -20,7 +20,7 @@ If you aren't sure how to program the ESP8266 devices, see Nassir Malik's excell
 You should be able to discover the device with Alexa. It will appear as a "WeMo Switch".
 
 ## HTTP commands
-Commands can be sent directly to the devices via HTTP GETs.
+Commands can be sent directly to devices via HTTP GETs.
 The HTTP command is like this:
 <pre>
       http://{device IP addr}/cm?cmnd=xx
