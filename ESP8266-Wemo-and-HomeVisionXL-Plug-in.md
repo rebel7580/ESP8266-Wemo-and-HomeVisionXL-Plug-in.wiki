@@ -23,7 +23,7 @@ You should be able to discover the device with Alexa. It will appear as a "WeMo 
 Commands can be sent directly to the devices via HTTP GETs.
 The HTTP command is like this:
 <pre>
-      http://192.168.xxx.yyy/cm?cmnd=xx
+      http://{device IP addr}/cm?cmnd=xx
 </pre>
 Possible values for xx (case insensitive) are "power off" | "power on" | "power toggle" | "power"
 
