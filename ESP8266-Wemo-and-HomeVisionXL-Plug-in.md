@@ -26,7 +26,6 @@ The HTTP request is like this:
       http://{device IP addr}/cm?cmnd=xx
 </pre>
 Possible values for xx (case insensitive) are "power off" | "power on" | "power toggle" | "power"
-
 The Request must encode the space in some of the commands to %20, e.g., 
 <pre>
       http://{device IP addr}/cm?cmnd=power%20on
