@@ -73,7 +73,7 @@ The NetIO plug-in format would be:
      sends: netioaction wemo [device] [0|off | 1|on | 2|toggle]
 </pre>  
 ### HTTP commands to Devices
-The plug-n sends HTTP GET requests to the appropriate device. 
+The plug-in converts the serial or NetIO trigger into the appropriate HTTP format and sends a HTTP GET request to the appropriate device. 
 It doesn't do anything w.r.t the returned response. Maybe it could set a flag to show state?
 
 The HTTP commands in the plug-in can be modified to do commands supported by other ESP8266 emulations.
