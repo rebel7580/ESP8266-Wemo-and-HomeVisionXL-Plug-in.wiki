@@ -81,6 +81,16 @@ The NetIO plug-in format would be:
 <pre>
      sends: netioaction wemo [device] [0|off | 1|on | 2|toggle | state]
 </pre>  
+### HomeVision Schedule Example
+<pre>
+X-10: B 15 (Front Porch Lights) On
+Serial port 1 (Main serial port): Transmit string 'wemo: BackPorch on;'
+Wait 0:10:00:00 with timer #1 (Outside Lights Delay), Then:
+   X-10: B 15 (Front Porch Lights) Off
+   Serial port 1 (Main serial port): Transmit string 'wemo: BackPorch off;'
+End Wait
+
+</pre>
 ### HTTP commands to Devices
 The plug-in converts the serial or NetIO trigger into the appropriate HTTP format and sends a HTTP GET request to the appropriate device. 
 
