@@ -44,7 +44,8 @@ The plug-in's configuration screen (Plugins->Wemo) allows you to manually enter 
 ### Device list
 The device list contains the devices you can control.
 Each device needs a name, IP address and port.
-Device names are how you address the devices from within HomeVisionXL. They do NOT need to be the same as the device names in the ESP8266 software, however, it is probably unwise for them to differ. If using discovery, the device name in the device is retrieved and displayed in the list, in which case they will be the same.
+Device names are how you address the devices from within HomeVisionXL. Device names should be pronounceable (if you want to control it via Alexa) alpha-only strings without spaces.
+They do NOT need to be the same as the device names in the ESP8266 software, however, it is probably unwise for them to differ. If using discovery, the device name in the device is retrieved and displayed in the list, in which case they will be the same.
 1. You can add a new device via the "New" button.
 1. You can edit a device via the "Edit" button after highlighting the device entry, or double-clicking the entry.
 1. You can delete a device with the delete button after highlighting a device entry.
@@ -71,13 +72,13 @@ The keyword strings for NetIO and serial are set to convenient defaults but can 
 
 Using the defaults, a HomeVision serial command would be:
 <pre>
-     wemo: [device] [0|off | 1|on | 2|toggle];
+     wemo: [device] [0|off | 1|on | 2|toggle | state];
 </pre>
 You can test your proper serial command syntax by using the "Serial Test" window of HomeVisionXL.
 
 The NetIO plug-in format would be:
 <pre>
-     sends: netioaction wemo [device] [0|off | 1|on | 2|toggle]
+     sends: netioaction wemo [device] [0|off | 1|on | 2|toggle | state]
 </pre>  
 ### HTTP commands to Devices
 The plug-in converts the serial or NetIO trigger into the appropriate HTTP format and sends a HTTP GET request to the appropriate device. 
