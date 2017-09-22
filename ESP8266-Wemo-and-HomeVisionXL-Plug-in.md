@@ -20,6 +20,7 @@ If you aren't sure how to program the ESP8266 devices, see Nassir Malik's excell
 Note: The software at [Sonoff-Tasmota](https://github.com/arendst/Sonoff-Tasmota) is significantly more powerful and is recommended as the code to flash into Sonoff devices.
 ## Alexa Control
 You should be able to discover the device with Alexa. It will appear as a "WeMo Switch".
+(It may also work with Google Home, but I haven't tested with one.)
 
 ## HTTP Requests
 Commands can be sent directly to devices via HTTP GETs.
