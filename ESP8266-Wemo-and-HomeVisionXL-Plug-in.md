@@ -90,7 +90,6 @@ Wait 0:10:00:00 with timer #1 (Outside Lights Delay), Then:
    X-10: B 15 (Front Porch Lights) Off
    Serial port 1 (Main serial port): Transmit string 'wemo: BackPorch off;'
 End Wait
-
 </pre>
 ### HTTP commands to Devices
 The plug-in converts the serial or NetIO trigger into the appropriate HTTP format and sends a HTTP GET request to the appropriate device. 
