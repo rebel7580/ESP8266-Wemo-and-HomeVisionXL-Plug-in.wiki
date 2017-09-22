@@ -82,6 +82,7 @@ The NetIO plug-in format would be:
      sends: netioaction wemo [device] [0|off | 1|on | 2|toggle | state]
 </pre>  
 ### HomeVision Schedule Example
+Suppose you have two lights, one of which is an X-10 device, with address B15, and one is a Sonoff device, called "BackPorch", and you want to turn them both on for 10 minutes if an X-10 motion detector (with address B1) is triggered. You might have something like this for the "B1" ON action: 
 <pre>
 X-10: B 15 (Front Porch Lights) On
 Serial port 1 (Main serial port): Transmit string 'wemo: BackPorch on;'
