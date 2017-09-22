@@ -35,12 +35,12 @@ The request must encode the space in some of the commands to %20, e.g.,
 
 Response is "{device name} {On|Off}"
 
-These commands can be sent by any thing that can generate HTTP commands: the wemo.hap plug-in (se below), a home automation system (e.g., ha-bridge), or simply a web browser.
+These commands can be sent by any thing that can generate HTTP commands: the wemo.hap plug-in (see below), a home automation system (e.g., ha-bridge), or simply a web browser.
 
 ## HomeVisionXL Wemo.hap Plug-in
 HomeVision control of the devices is achieved via the [wemo.hap](https://github.com/rebel7580/ESP8266-Wemo-and-HomeVisionXL-Plug-in/blob/master/wemo.hap) HomeVisionXL plug-in.  The plug-in goes with the ESP8266 code "Wemo" emulator. However, the HTTP command structure matches the requirements of [Sonoff-Tasmota](https://github.com/arendst/Sonoff-Tasmota), so that Sonoff software can be used as well. 
 ### Plug-in Configuration
-The plug-in's configuration screen (Plugins->Wemo) allows you to manually enter multiple device names and their corresponding IP addresses and ports or use discovery to find them on your network. You can use a combination of manual and discovery.
+The plug-in's configuration screen (Plugins->Wemo) allows you to manually enter multiple device names and their corresponding IP addresses and ports or use <i>discovery</i> to find them on your network. You can use a combination of manual and discovery.
 ### Device list
 The device list contains the devices you can control.
 Each device needs a name, IP address and port.
