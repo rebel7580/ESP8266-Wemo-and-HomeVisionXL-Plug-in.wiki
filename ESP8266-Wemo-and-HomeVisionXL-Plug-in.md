@@ -33,8 +33,10 @@ The request must encode the space in some of the commands to %20, e.g.,
 
 Response is "{device name} {On|Off}"
 
+These commands can be sent by any thing that can generate HTTP commands: the wemo.hap plug-in (se below), a home automation system (e.g., ha-bridge), or simply a web browser.
+
 ## HomeVisionXL Wemo.hap Plug-in
-HomeVision control of the devices is achieved via the [wemo.hap](https://github.com/rebel7580/ESP8266-Wemo-and-HomeVisionXL-Plug-in/blob/master/wemo.hap) HomeVisionXL plug-in.  The plug-in goes with the ESP8266 code "Wemo" emulator. So the two work together.
+HomeVision control of the devices is achieved via the [wemo.hap](https://github.com/rebel7580/ESP8266-Wemo-and-HomeVisionXL-Plug-in/blob/master/wemo.hap) HomeVisionXL plug-in.  The plug-in goes with the ESP8266 code "Wemo" emulator. However, the HTTP command structure matches the requirements of the [Tasmota ESP software](https://github.com/arendst/Sonoff-Tasmota), so that Sonoff software can be used as well. 
 ### Plug-in Configuration
 The plug-in's configuration screen (Plugins->Wemo) allows you to manually enter multiple device names and their corresponding IP addresses and ports or use discovery to find them on your network. You can use a combination of manual and discovery.
 ### Device list
@@ -45,6 +47,7 @@ Device names are how you address the devices from within HomeVisionXL. They do N
 1. You can edit a device via the "Edit" button after highlighting the device entry, or double-clicking the entry.
 1. You can delete a device with the delete button after highlighting a device entry.
 1. You can sort the list by clicking either the "Device Name" or "IP Addr" header. Clicking again will reverse the sort order.
+1. You can execute an "on", "Off", "Toggle" or "State" command by right-clicking on a device entry.
 
 **Note**: While the plug-in allows you to set the port, the devices in this project use port 80.
 
@@ -74,7 +77,9 @@ The NetIO plug-in format would be:
 </pre>  
 ### HTTP commands to Devices
 The plug-in converts the serial or NetIO trigger into the appropriate HTTP format and sends a HTTP GET request to the appropriate device. 
-It doesn't do anything w.r.t the returned response. Maybe it could set a flag to show state?
+You can test your connectivity by selecting a command to send via a right-click on a device line, and your proper serial command syntax by using the "Serial Test" window of HomeVisionXL.
+
+The plug-in so far doesn't do anything w.r.t the returned response. Maybe it could set a flag to show state?
 
 The HTTP commands in the plug-in can be modified to do commands supported by other ESP8266 emulations.
 Although the plug-in itself will need to be changed, the changes should be fairly easy of they follow the basic structure above.
