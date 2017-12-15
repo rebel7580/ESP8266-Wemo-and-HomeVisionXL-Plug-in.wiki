@@ -56,6 +56,8 @@ They do NOT need to be the same as the device names in the ESP8266 software, how
 **Note**: While the plug-in allows you to set the port, the devices in this project use port 80.
 
 ### Device Discovery
+**Note**: Device Discovery is not yet working on Windows based computers. It does work on Linux machines (e.g., a Raspberry PI.)
+
 Device Discovery can be used to find all your Wemo emulated devices on your network without have to know what their IP address are.
 Discovery is enabled via the "Allow Discovery" check box. Actual discovery is started by clicking the "Discover" button. It will take several seconds to find devices and populate the Device List. Once started, the discovery process will automatically refresh based on the "max-age" interval of the last device found. Assuming this would be a Wemo emulated device, that interval is 24 hours. You can disable refresh operation by unchecking the "Allow Discovery" box once the initial discovery is finished.
 
@@ -94,7 +96,7 @@ End Wait
 ### HTTP commands to Devices
 The plug-in converts the serial or NetIO trigger into the appropriate HTTP format and sends a HTTP GET request to the appropriate device. 
 
-The plug-in so far doesn't do anything w.r.t the returned response. Maybe it could set a flag to show state?
+An HV Flag can be assigned to each device. It will be set/cleared according to the response back from the device.
 
 The HTTP commands in the plug-in can be modified to do commands supported by other ESP8266 emulations.
 Although the plug-in itself will need to be changed, the changes should be fairly easy of they follow the basic structure above.
