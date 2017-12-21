@@ -116,7 +116,7 @@ Note that an assigned Flag or Variable is always updated before the macro is run
 '''Device Display Area'''<br /><br /> Right-clicking on a Device line in the Device Display Area will bring up a menu from which you can select "On", "Off", "Toggle" or "State". When selected, the corresponding command topic is published. (See '''Command Topics''' above). This presumably will make its way through the MQTT broker to the external device which would then act on the command. <br /><br /> When selecting a right-click command on an X-10 device, the corresponding command topic is published in the same manner as external devices. No action is taken directly on the X-10 device. However, since the X-10 device has ''subscribed'' to the command topic, the MQTT broker will send it back to the Plug-in, which will then set the X-10 device to the requested state. If the command topic causes a X-10 state change, then the Plug-in completes the sequence by publishing a state topic showing the new state. Here's a sequence chart example that might make it more clear:
 
  
-    HomeVision              Plug-in                   MQTT Broker
+     HomeVision              Plug-in                   MQTT Broker
   
                       Select device "Den"
                        and click "Toggle"
@@ -124,11 +124,11 @@ Note that an assigned Flag or Variable is always updated before the macro is run
                       cmnd/den/POWER TOGGLE --->
                                             <--- cmnd/den/POWER TOGGLE
                   <--- HV cmd to toggle Den
-  sends x-10 cmd
-   to toggle Den
+   sends x-10 cmd
+    to toggle Den
       
-  Auto reports
-   X-10 state     --->
+   Auto reports
+    X-10 state     --->
                       stat/den/POWER ON     --->
 
 
@@ -145,6 +145,7 @@ For example, to toggle a device ''named'' "sonoff1", a serial command would be s
 The device ''name'' is case-insensitive when matching a device '''name''' in the Device list. The ''command'' portion is converted to lower case before being sent.
 Note: Device ''names'' are limited to alphas, numbers and the underscore. 
 Note: While serial commands from the schedule work for X-10 devices as well as external devices, it makes more sense to just set the X-10 device directly in the schedule. In either case, the Plug-in will publish a state change topic if the state actually changed. 
+
 ''' NetIO'''
  MQTT devices can be controlled via NetIO using a "netioaction" command in the NetIO app. For example, to have a button set up to toggle a device ''named'' "sonoff1", the button's ''sends'' attribute would be set to:
 
@@ -161,17 +162,14 @@ The state of the device can get retrieved by:
      reads:  get mqtt sonoff1
 
 The ''get'' command will return either "On" or "Off", depending on the state of the device. <br /><br /> Note: This is a "convenience" command, since it actually just reads the state of the Flag or Variable associated with an external device, or the state of an X-10 device. For external devices, if no flag or variable are associated, an empty string is returned. If the device's state has not yet been reported, the last value of the Flag or Variable will be returned. <br /><br /> Also note that this command is essentially the same as the more direct gets:
-
  
      reads:  get var state var#
 
 or
 
- 
      reads:  get flag state flag#
 
 or
-
  
      reads:  get x10 state id#
 
