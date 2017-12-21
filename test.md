@@ -57,11 +57,11 @@ This tab contains a list of supported external devices.
 ''New/Edit/Delete External Devices''
 
 * To enter a new device, click the "New" button, and start with the ''Topic''.
-** A "Standard" topic, for which substitution is performed, is indicated by enclosing it in "<" and ">". E.g., "<{topic}>". When such a device is commanded to turn on, it will be "published" by:  
+* A "Standard" topic, for which substitution is performed, is indicated by enclosing it in "<" and ">". E.g., "<{topic}>". When such a device is commanded to turn on, it will be "published" by:  
      cmnd/{topic}/POWER  ON
-** Topics can contain multiple levels, indicated by "/", but should not start or end with a "/".
-** Standard topics should not contain a "#" wildcard, since it must be the last character in a full topic, which isn't possible if substitution is done. The "#" wildcard is allowed if the topic does not end with a ">".
-** Standard and custom topics can contain "+" wildcards, once per level. Examples:
+* Topics can contain multiple levels, indicated by "/", but should not start or end with a "/".
+* Standard topics should not contain a "#" wildcard, since it must be the last character in a full topic, which isn't possible if substitution is done. The "#" wildcard is allowed if the topic does not end with a ">".
+* Standard and custom topics can contain "+" wildcards, once per level. Examples:
 **; "+"
 **: - Matches all topics!
 **; "+/a"
@@ -70,10 +70,10 @@ This tab contains a list of supported external devices.
 **: - Matches all two level topics with "a" as the first level.
 **; "+/a/+"
 **: - Matches all three level topics with "a" as the middle level.
-** ''Device Names'', not topics, are used by NetIO and serial commands to publish commands to MQTT devices. If the "topic" is simple and descriptive, it can be copied to the ''Name'' field. If the "topic" is multi-level, ''Name'' must be simpler.
-** There is some validation of the ''Topic'' and ''Device Name'' fields to enforce the above rules and to avoid duplication, but it may not be perfect.
-** For each device, an HV Flag or Variable can be assigned. Assigning a Flag or Variable is optional. There is no checking to make sure a Flag or Variable is not used more than once.
-** Macros can be assigned for "On" and "Off" states.
+* ''Device Names'', not topics, are used by NetIO and serial commands to publish commands to MQTT devices. If the "topic" is simple and descriptive, it can be copied to the ''Name'' field. If the "topic" is multi-level, ''Name'' must be simpler.
+* There is some validation of the ''Topic'' and ''Device Name'' fields to enforce the above rules and to avoid duplication, but it may not be perfect.
+* For each device, an HV Flag or Variable can be assigned. Assigning a Flag or Variable is optional. There is no checking to make sure a Flag or Variable is not used more than once.
+* Macros can be assigned for "On" and "Off" states.
 * Devices can be edited by clicking the "Edit" button. This brings up the same window used for adding a new device.
 * Use the "Delete" button to delete a device. When a device is deleted, the Plug-in un-subscribes to any topics related to that device.
 * When "Done" is clicked, devices with standard topics are subscribed to their state and LWT full topics. Devices with custom topics are subscribed only to the topic as-is.
@@ -89,7 +89,7 @@ This tab contains a list of supported external devices.
 ''New/Edit/Delete X-10 Devices''
 
 * To enter a new device, Click the "New" button and start by selecting the X-10 device.
-** Clicking "Copy X-10 to Topic, Name" will populate the Topic and Name fields with an appropriate version of the X-10 name. You can modify these fields to whatever you want, keeping in mind the rules above for topics and device names.
+* Clicking "Copy X-10 to Topic, Name" will populate the Topic and Name fields with an appropriate version of the X-10 name. You can modify these fields to whatever you want, keeping in mind the rules above for topics and device names.
 * Devices can be edited by clicking the "Edit" button. This brings up the same window used for adding a new device.
 * Use the "Delete" button to delete a device. When a device is deleted, the Plug-in un-subscribes to any topics related to that device.
 * When "Done" is clicked, devices with standard topics are subscribed to their command full topics. Devices with custom topics are subscribed only to the topic as-is.
@@ -108,9 +108,12 @@ This tab contains a list of supported external devices.
 If a Flag is assigned to a device, it will be SET when the device reports an "On" state and CLEARed when the device reports an "Off" state.
 If a Variable is assigned to a device, it will be set to "1" when the device reports an "On" state and set to "0" when the device reports an "Off" state.
 If the payload contains an integer or floating-point number (instead of "On" or "Off"), the value is truncated to an integer and is masked with 0x01 for Flags (so even numbers result in "0" or CLEAR and odd numbers result in "1" or SET) or 0xFF for Variables, making sure the result is within the Variable range of 0-255. Note this Variable masking is essentially a modulo-256 operation; it does not truncate numbers greater than 255 to 255. E.g., a received value of 256 will be converted to 0.
+
 '''Macros'''
+
 Macros can be assigned to the "On" and "Off" states. The same macro can be assigned to both states, or different macros can be assigned. You can also assign a macro to just one of the states, leaving the other set to "None".
 Note that an assigned Flag or Variable is always updated before the macro is run.
+
 == Controlling Devices ==
 
 '''Device Display Area'''
@@ -146,10 +149,13 @@ For example, to toggle a device ''named'' "sonoff1", a serial command would be s
 
 "mqtt:" is whatever the "Serial string prefix" is defined as. ":' is whatever the "Serial string terminator character(s)" is defined as. Besides "toggle" or "2", "on" or "1", "off" or "0", and "state" are allowed. 
 The device ''name'' is case-insensitive when matching a device '''name''' in the Device list. The ''command'' portion is converted to lower case before being sent.
+
 Note: Device ''names'' are limited to alphas, numbers and the underscore. 
+
 Note: While serial commands from the schedule work for X-10 devices as well as external devices, it makes more sense to just set the X-10 device directly in the schedule. In either case, the Plug-in will publish a state change topic if the state actually changed. 
 
 ''' NetIO'''
+
  MQTT devices can be controlled via NetIO using a "netioaction" command in the NetIO app. For example, to have a button set up to toggle a device ''named'' "sonoff1", the button's ''sends'' attribute would be set to:
 
  
