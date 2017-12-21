@@ -113,7 +113,9 @@ Macros can be assigned to the "On" and "Off" states. The same macro can be assig
 Note that an assigned Flag or Variable is always updated before the macro is run.
 == Controlling Devices ==
 
-'''Device Display Area'''<br /><br /> Right-clicking on a Device line in the Device Display Area will bring up a menu from which you can select "On", "Off", "Toggle" or "State". When selected, the corresponding command topic is published. (See '''Command Topics''' above). This presumably will make its way through the MQTT broker to the external device which would then act on the command. <br /><br /> When selecting a right-click command on an X-10 device, the corresponding command topic is published in the same manner as external devices. No action is taken directly on the X-10 device. However, since the X-10 device has ''subscribed'' to the command topic, the MQTT broker will send it back to the Plug-in, which will then set the X-10 device to the requested state. If the command topic causes a X-10 state change, then the Plug-in completes the sequence by publishing a state topic showing the new state. Here's a sequence chart example that might make it more clear:
+'''Device Display Area'''
+Right-clicking on a Device line in the Device Display Area will bring up a menu from which you can select "On", "Off", "Toggle" or "State". When selected, the corresponding command topic is published. (See '''Command Topics''' above). This presumably will make its way through the MQTT broker to the external device which would then act on the command.
+When selecting a right-click command on an X-10 device, the corresponding command topic is published in the same manner as external devices. No action is taken directly on the X-10 device. However, since the X-10 device has ''subscribed'' to the command topic, the MQTT broker will send it back to the Plug-in, which will then set the X-10 device to the requested state. If the command topic causes a X-10 state change, then the Plug-in completes the sequence by publishing a state topic showing the new state. Here's a sequence chart example that might make it more clear:
 
  
      HomeVision              Plug-in                   MQTT Broker
@@ -124,15 +126,16 @@ Note that an assigned Flag or Variable is always updated before the macro is run
                       cmnd/den/POWER TOGGLE --->
                                             <--- cmnd/den/POWER TOGGLE
                   <--- HV cmd to toggle Den
-   sends x-10 cmd
-    to toggle Den
+    sends x-10 cmd
+     to toggle Den
       
-   Auto reports
-    X-10 state     --->
-                      stat/den/POWER ON     --->
+    Auto reports
+     X-10 state     --->
+                        stat/den/POWER ON     --->
 
 
 ''' Serial Control'''
+
 MQTT devices can be controlled within a schedule via serial commands and take the form:
 
      mqtt: {device name} {command};
