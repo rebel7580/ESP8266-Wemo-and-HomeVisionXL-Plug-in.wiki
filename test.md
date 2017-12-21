@@ -1,4 +1,4 @@
-== Overview ==
+# Overview 
 
 The MQTT Client Plug-in provides an client interface to MQTT for HomeVision. The MQTT interface has two distinct areas:
 
@@ -7,9 +7,9 @@ The MQTT Client Plug-in provides an client interface to MQTT for HomeVision. The
 
 The client plug-in is designed to work easily with Tasmota based devices, using a similar basic topic and LWT structure. Other devices that follow different topic structures likely can be accommodated as well.
 
-== Supported MQTT Topics ==
+# Supported MQTT Topics
 
-'''Standard and Custom Topics'''
+## Standard and Custom Topics
 Topics can be assigned to devices either as abbreviated ("Standard") topics or full topics. Standard topics follow the Tasmota structure, so only the unique sub-topic portion need be entered. Standard topics are indicated by enclosing the sub-topic with "<" and ">". If a topic starts with a "<", the appropriate prefix is automatically added. If a topic ends with a ">", the appropriate postfix is automatically added.
 In fact, if a topic has only a "<" OR a ">", then only the appropriate prefix OR postfix is automatically added. Otherwise, the topic is used as-is without any additional portions prepended/appended to it. Thus by not putting "<" and ">" around your topic, you can use any topic structure you want.
 
