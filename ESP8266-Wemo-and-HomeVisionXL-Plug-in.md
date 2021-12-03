@@ -99,4 +99,4 @@ The plug-in converts the serial or NetIO trigger into the appropriate HTTP forma
 An HV Flag can be assigned to each device. It will be set/cleared according to the response back from the device.
 
 The HTTP commands in the plug-in can be modified to do commands supported by other ESP8266 emulations.
-Although the plug-in itself will need to be changed, the changes should be fairly easy of they follow the basic structure above.
+Although the plug-in itself will need to be changed, the changes should be fairly easy if they follow the basic structure above.
